@@ -194,15 +194,8 @@ Itens não implementados e como eu encaminharia:
 - **Parâmetros das regras vindos de banco/config** — os limiares/percentuais
   estão hardcoded nos defaults registrados no provider. Moveria para
   configuração/persistência para permitir ajuste sem deploy.
-- **Value Object `Money`** — hoje há um helper de apresentação (`app/Support/Money`,
-  centavos → string). Um VO encapsulando os centavos (com soma, percentual,
-  arredondamento) deixaria a aritmética monetária mais segura e expressiva.
 - **CNPJ alfanumérico** (vigente a partir de jul/2026) — a Rule atual trata o
   documento como numérico. Suportaria os caracteres alfanuméricos aplicando o
   mesmo módulo 11 sobre o valor ASCII de cada posição.
-- **CHECK de não-negatividade no Postgres** — garantir no schema que
-  `quantity`/`unit_price`/`base_price` são `>= 0`, além da validação na aplicação.
-- **Separar PK interna de identificador público** — manter a PK e expor um
-  identificador público distinto, caso se queira desacoplar o id de banco da URL.
 - **Mais cobertura de testes** — testes end-to-end de frontend e ampliar os
   cenários de feature da API.
